@@ -1,0 +1,6 @@
+#No terminal, execute:
+
+rm -rf migrations/ tarefas.db
+flask db init
+flask db migrate -m "create tarefas"
+flask db upgrade

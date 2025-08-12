@@ -1,13 +1,10 @@
-class TarefaModel:
-    def __init__(self):
-        self.tarefas = []
+from flask_sqlalchemy import SQLAlchemy
 
-    def listar(self):
-        return self.tarefas
+db = SQLAlchemy()
 
-    def adicionar(self, tarefa):
-        self.tarefas.append(tarefa)
+class Tarefa(db.Model):
+    __tablename__ = "tarefas"
 
-    def deletar(self, indice):
-        if 0 <= indice < len(self.tarefas):
-            self.tarefas.pop(indice)
+    id = db.Column(db.Integer, primary_key=True)
+    titulo = db.Column(db.String(255), nullable=False)
+    criada_em = db.Column(db.DateTime, server_default=db.func.now())
