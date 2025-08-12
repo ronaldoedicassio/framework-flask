@@ -4,3 +4,7 @@ rm -rf migrations/ tarefas.db
 flask db init
 flask db migrate -m "create tarefas"
 flask db upgrade
+
+# adicionar campo concluida
+flask db migrate -m "add campo concluida"
+flask db upgrade

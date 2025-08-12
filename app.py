@@ -1,5 +1,5 @@
-from flask import Flask, render_template, request, redirect, url_for
-from flask_migrate import Migrate
+from flask import Flask, render_template, request, redirect, url_for 
+from flask_migrate import Migrate 
 from models.tarefa_model import db, Tarefa
 
 migrate = Migrate()
@@ -32,6 +32,13 @@ def create_app():
     def deletar(id):
         tarefa = Tarefa.query.get_or_404(id)
         db.session.delete(tarefa)
+        db.session.commit()
+        return redirect(url_for("index"))
+    
+    @app.route("/concluir/<int:id>", methods=["POST"])
+    def concluir(id):
+        tarefa = Tarefa.query.get_or_404(id)
+        tarefa.concluida = True
         db.session.commit()
         return redirect(url_for("index"))
 
